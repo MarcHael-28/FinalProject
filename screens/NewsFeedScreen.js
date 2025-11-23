@@ -1,6 +1,4 @@
-//folder - screens
-//NewsFeedScreen.js
-
+// NewsFeedScreen.js
 import React, { useState } from "react";
 import {
   View,
@@ -33,7 +31,7 @@ export default function NewsFeedScreen() {
   const [posts, setPosts] = useState([
     {
       id: "1",
-      user: "Jonathan",
+      user: "Marc Hael",
       avatar: Pic,
       content: "Eyyyyyy",
       image: Pic4,
@@ -41,7 +39,7 @@ export default function NewsFeedScreen() {
     },
     {
       id: "2",
-      user: "Smith",
+      user: "Ungart",
       avatar: Pic1,
       content: "No Caption",
       image: Pic5,
@@ -49,7 +47,7 @@ export default function NewsFeedScreen() {
     },
     {
       id: "3",
-      user: "Ryan",
+      user: "Shael",
       avatar: Pic2,
       content: "No Caption",
       image: Pic6,
@@ -85,7 +83,7 @@ export default function NewsFeedScreen() {
 
     const newPost = {
       id: Date.now().toString(),
-      user: "Jonathan",
+      user: "Marc Hael",
       avatar: Pic,
       content: postText.trim(),
       image: selectedImage ? { uri: selectedImage } : null,
@@ -126,7 +124,7 @@ export default function NewsFeedScreen() {
             <TextInput
               style={styles.postInput}
               placeholder="What's on your mind?"
-              placeholderTextColor="#888"
+              placeholderTextColor="#999"
               value={postText}
               onChangeText={setPostText}
               multiline
@@ -139,14 +137,14 @@ export default function NewsFeedScreen() {
                   style={styles.removeImageButton}
                   onPress={() => setSelectedImage(null)}
                 >
-                  <Ionicons name="close-circle" size={22} color="#f00" />
+                  <Ionicons name="close-circle" size={22} color="#e74c3c" />
                 </TouchableOpacity>
               </View>
             )}
 
             <View style={styles.buttonRow}>
               <TouchableOpacity style={styles.imageButton} onPress={pickImage}>
-                <Ionicons name="image" size={20} color="#007BFF" />
+                <Ionicons name="image" size={20} color="#6C63FF" />
                 <Text style={styles.imageButtonText}>Photo</Text>
               </TouchableOpacity>
 
@@ -174,75 +172,109 @@ export default function NewsFeedScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#fff" },
+  container: {
+    flex: 1,
+    backgroundColor: "#F9F9FB",
+  },
   header: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    padding: 12,
-    backgroundColor: "#f8f8f8",
+    padding: 14,
+    backgroundColor: "#FFFFFF",
     borderBottomWidth: 1,
-    borderColor: "#ddd",
+    borderColor: "#E8E8E8",
   },
-  headerTitle: { fontSize: 20, fontWeight: "bold", color: "#333" },
+  headerTitle: {
+    fontSize: 24,
+    fontWeight: "700",
+    color: "#2D2A4A",
+    fontFamily: "Poppins",
+  },
   searchContainer: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#eee",
-    borderRadius: 20,
-    paddingHorizontal: 10,
-    width: "50%",
-    height: 36,
+    backgroundColor: "#EFEFFF",
+    borderRadius: 25,
+    paddingHorizontal: 12,
+    width: "55%",
+    height: 38,
   },
   searchInput: {
     flex: 1,
-    paddingHorizontal: 6,
+    paddingHorizontal: 8,
     fontSize: 14,
-    color: "#000",
+    color: "#2D2A4A",
+    fontFamily: "Poppins",
   },
   postBox: {
     flexDirection: "row",
-    alignItems: "flex-start",
-    padding: 10,
+    padding: 12,
+    backgroundColor: "#FFFFFF",
     borderBottomWidth: 1,
-    borderColor: "#ddd",
-    backgroundColor: "#fff",
+    borderColor: "#EEE",
   },
-  avatar: { width: 40, height: 40, borderRadius: 20, marginRight: 10 },
+  avatar: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    marginRight: 12,
+  },
   postInput: {
-    backgroundColor: "#f5f5f5",
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    fontSize: 14,
-    color: "#000",
-    minHeight: 40,
+    backgroundColor: "#F2F1FF",
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    fontSize: 15,
+    color: "#2D2A4A",
+    minHeight: 44,
     textAlignVertical: "top",
+    fontFamily: "Poppins",
   },
-  previewContainer: { marginTop: 8, position: "relative" },
-  preview: { width: "100%", height: 180, borderRadius: 10 },
+  previewContainer: {
+    marginTop: 10,
+    position: "relative",
+  },
+  preview: {
+    width: "100%",
+    height: 180,
+    borderRadius: 12,
+  },
   removeImageButton: {
     position: "absolute",
-    top: 6,
-    right: 6,
-    backgroundColor: "#fff",
-    borderRadius: 12,
+    top: 8,
+    right: 8,
+    backgroundColor: "#FFFFFF",
+    borderRadius: 15,
+    padding: 3,
   },
   buttonRow: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginTop: 10,
+    marginTop: 12,
   },
-  imageButton: { flexDirection: "row", alignItems: "center" },
-  imageButtonText: { marginLeft: 6, color: "#007BFF", fontWeight: "500" },
+  imageButton: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  imageButtonText: {
+    marginLeft: 8,
+    color: "#6C63FF",
+    fontWeight: "600",
+    fontFamily: "Poppins",
+  },
   postButton: {
-    backgroundColor: "#007BFF",
+    backgroundColor: "#6C63FF",
     paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderRadius: 20,
+    paddingHorizontal: 20,
+    borderRadius: 22,
   },
-  postButtonText: { color: "#fff", fontWeight: "bold" },
-  postListWrapper: { flex: 1 },
+  postButtonText: {
+    color: "#FFFFFF",
+    fontWeight: "700",
+    fontFamily: "Poppins",
+  },
+  postListWrapper: {
+    flex: 1,
+  },
 });
-
-

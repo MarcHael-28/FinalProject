@@ -32,13 +32,13 @@ export default function LoginScreen({ navigation, setIsLoggedIn, setCurrentUser 
   };
 
   return (
-    <KeyboardAvoidingView 
+    <KeyboardAvoidingView
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         <Text style={styles.title}>Login</Text>
-        
+
         <TextInput
           style={styles.input}
           placeholder="Email or Username"
@@ -46,7 +46,7 @@ export default function LoginScreen({ navigation, setIsLoggedIn, setCurrentUser 
           onChangeText={setEmailOrUsername}
           autoCapitalize="none"
         />
-        
+
         <TextInput
           style={styles.input}
           placeholder="Password"
@@ -54,11 +54,11 @@ export default function LoginScreen({ navigation, setIsLoggedIn, setCurrentUser 
           onChangeText={setPassword}
           secureTextEntry
         />
-        
+
         <TouchableOpacity style={styles.button} onPress={handleLogin}>
           <Text style={styles.buttonText}>Login</Text>
         </TouchableOpacity>
-        
+
         <TouchableOpacity onPress={() => navigation.navigate('Register')}>
           <Text style={styles.link}>Don't have an account? Register</Text>
         </TouchableOpacity>
@@ -70,43 +70,52 @@ export default function LoginScreen({ navigation, setIsLoggedIn, setCurrentUser 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff'
+    backgroundColor: '#F4F1DE'
   },
   scrollContainer: {
     flexGrow: 1,
     justifyContent: 'center',
-    padding: 20,
+    padding: 20
   },
   title: {
-    fontSize: 32,
-    fontWeight: 'bold',
+    fontSize: 36,
+    fontWeight: '800',
     textAlign: 'center',
     marginBottom: 40,
-    color: '#007AFF'
+    color: '#3D405B',
+    fontFamily: 'sans-serif-medium'
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: '#E07A5F',
     padding: 15,
-    borderRadius: 10,
+    borderRadius: 12,
     marginBottom: 15,
-    fontSize: 16
+    fontSize: 17,
+    backgroundColor: '#FFF',
+    fontFamily: 'sans-serif-light'
   },
   button: {
-    backgroundColor: '#007AFF',
+    backgroundColor: '#81B29A',
     padding: 15,
-    borderRadius: 10,
+    borderRadius: 12,
     alignItems: 'center',
-    marginBottom: 15
+    marginBottom: 15,
+    shadowColor: '#000',
+    shadowOpacity: 0.2,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 4
   },
   buttonText: {
-    color: '#fff',
-    fontSize: 18,
-    fontWeight: 'bold'
+    color: '#FFF',
+    fontSize: 20,
+    fontWeight: '700',
+    fontFamily: 'sans-serif'
   },
   link: {
-    color: '#007AFF',
+    color: '#3D405B',
     textAlign: 'center',
-    fontSize: 16
+    fontSize: 16,
+    fontFamily: 'sans-serif-medium'
   }
 });

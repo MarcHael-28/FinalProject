@@ -44,13 +44,13 @@ export default function RegisterScreen({ navigation }) {
   };
 
   return (
-    <KeyboardAvoidingView 
+    <KeyboardAvoidingView
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         <Text style={styles.title}>Register</Text>
-        
+
         <TextInput
           style={styles.input}
           placeholder="Email"
@@ -59,7 +59,7 @@ export default function RegisterScreen({ navigation }) {
           autoCapitalize="none"
           keyboardType="email-address"
         />
-        
+
         <TextInput
           style={styles.input}
           placeholder="Username"
@@ -67,7 +67,7 @@ export default function RegisterScreen({ navigation }) {
           onChangeText={setUsername}
           autoCapitalize="none"
         />
-        
+
         <TextInput
           style={styles.input}
           placeholder="Password"
@@ -75,7 +75,7 @@ export default function RegisterScreen({ navigation }) {
           onChangeText={setPassword}
           secureTextEntry
         />
-        
+
         <TextInput
           style={styles.input}
           placeholder="Confirm Password"
@@ -83,11 +83,11 @@ export default function RegisterScreen({ navigation }) {
           onChangeText={setConfirmPassword}
           secureTextEntry
         />
-        
+
         <TouchableOpacity style={styles.button} onPress={handleRegister}>
           <Text style={styles.buttonText}>Register</Text>
         </TouchableOpacity>
-        
+
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <Text style={styles.link}>Already have an account? Login</Text>
         </TouchableOpacity>
@@ -99,43 +99,52 @@ export default function RegisterScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff'
+    backgroundColor: '#F4F1DE'
   },
   scrollContainer: {
     flexGrow: 1,
     justifyContent: 'center',
-    padding: 20,
+    padding: 20
   },
   title: {
-    fontSize: 32,
-    fontWeight: 'bold',
+    fontSize: 36,
+    fontWeight: '800',
     textAlign: 'center',
     marginBottom: 40,
-    color: '#007AFF'
+    color: '#3D405B',
+    fontFamily: 'sans-serif-medium'
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: '#E07A5F',
     padding: 15,
-    borderRadius: 10,
+    borderRadius: 12,
     marginBottom: 15,
-    fontSize: 16
+    fontSize: 17,
+    backgroundColor: '#FFF',
+    fontFamily: 'sans-serif-light'
   },
   button: {
-    backgroundColor: '#007AFF',
+    backgroundColor: '#81B29A',
     padding: 15,
-    borderRadius: 10,
+    borderRadius: 12,
     alignItems: 'center',
-    marginBottom: 15
+    marginBottom: 15,
+    shadowColor: '#000',
+    shadowOpacity: 0.2,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 4
   },
   buttonText: {
-    color: '#fff',
-    fontSize: 18,
-    fontWeight: 'bold'
+    color: '#FFF',
+    fontSize: 20,
+    fontWeight: '700',
+    fontFamily: 'sans-serif'
   },
   link: {
-    color: '#007AFF',
+    color: '#3D405B',
     textAlign: 'center',
-    fontSize: 16
+    fontSize: 16,
+    fontFamily: 'sans-serif-medium'
   }
 });
